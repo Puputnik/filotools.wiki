@@ -10,7 +10,12 @@ The adapters/barcodes must be intact (don't select "barcode trimming" during Min
 
 
 
-Dorado can produce two types of outputs:
+You can use Dorado as a standalone basecaller, or during a MinKNOW run to produce data in realtime. 
+
+
+Dorado Standalone:
+
+
 
 - Single bam files: 
   All the reads are stored in a single bam file. these files are usually pretty large (especially for promethion experiments) and the demultiplexing handles them badly.
