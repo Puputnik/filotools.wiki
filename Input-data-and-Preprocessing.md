@@ -2,12 +2,13 @@
 Bioinformatic suite for Nanopore cfDNA analysis
 
 The pipeline is optimized to work with fastq obtained from Nanopore multiplex DNA runs (NBD114.24 or NBD114.96), basecalled with dorado; but it's adaptable to older chemistries or basecallers. 
-
-# Basecalling
-
 If you plan to perform methylation analysis you'll need aligned bams (generated using "Alignment ON" during a MinKNOW run, or specify the --reference flag if running dorado basecaller) 
 please use GCF_000001405.39_GRCh38.p13 as reference genome (you can download it here https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.39/ ).
 The adapters/barcodes must be intact (don't select "barcode trimming" during MinKNOW, or specify --no-trim running dorado basecaller)
+
+# Basecalling
+
+
 
 Dorado can produce two types of outputs:
 
