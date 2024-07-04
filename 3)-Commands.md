@@ -35,3 +35,30 @@ config file is ignored
 -O: force output folder as stats_path from config file (for bam/stats)
 
 ```
+
+# filotools readl
+```
+calculates read counts for each readlength bin (1bp) from aligments (.stat files) or .fastq files
+	   usage: filotools readl [options] <input_file(s)> 
+	   can also glob, example:
+	   filotool readl *.bam 
+options:
+		-o: specify output folder [default = fastq_path/READL_RAW for fastq/fastq.gz input files, stats_path/READLENGTH_COUNTS for bam/stats input files]
+		-t: [INT] number of threads for multiprocessing (default: 4)
+		-s: [CHAR] folder that contains .idf files for subsetting 
+
+		filtering options (only for bam/stats)
+		-l: [CHAR] specify chr_list files (default: config)
+		-q: [INT] specify minimum mapping quality (default: 20)
+		-H: don't filter out hard clipped reads
+		-S: don't filter out soft clipped reads
+
+Config file is used by default for:
+
+chr_list
+
+-O: force output folder as readl_path (for bam/stats) and raw_readl_path (for fastq/fastq.gz)
+-I: force input  folder as stats_path (for bam/stats) and fastq_path (for fastq/fastq.gz)
+-C: combination of -O and -I
+```
+
