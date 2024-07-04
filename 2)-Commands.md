@@ -1,7 +1,7 @@
 # filotools -h
 
 prints filotools available commands
-
+```
  WELCOME TO FILOTOOLS!
 
 	command list:
@@ -17,3 +17,4 @@ prints filotools available commands
 	mod_dem		demultiplex mod_mappings.bam files based on bam/stats files, or read_id files. generate per_read modification files
 	ichor		Automatization of ichorCNA pipeline
 	subsetter	Subset bams based on an ordered list of reads
+```
