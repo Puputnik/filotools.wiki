@@ -46,3 +46,10 @@ where "demux" is the output folder containing demultiplexed files.
 
 You can also use the cpu version of guppy_barcoder, but we suggest the use of a GPU for large amounts of reads.
 
+
+Once you have obtained demultiplexed .fastq files, align them using use GCF_000001405.39_GRCh38.p13 as reference genome (you can download it here https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.39/ ).
+We suggest using Minimap for alignment as the pipeline is optimised for it. 
+Other aligner might work but it has not been estensively tested with them.
+
+
+
