@@ -21,6 +21,7 @@ prints filotools available commands
 
 # filotools stats
 
+```
 creates .stats file from filtered sam/bam files
 	   usage: filotools stats [options] <input_bams> [other options]
 	   can also glob, example:
@@ -31,5 +32,6 @@ options:
 
 config file is ignored
 
--O: force output folder as stats_path from Config file (for bam/stats)
+-O: force output folder as stats_path from config file (for bam/stats)
 
+```
