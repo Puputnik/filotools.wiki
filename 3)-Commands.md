@@ -204,4 +204,45 @@ Options:
 		Show this help message and exit
 ```
 
+# filotools mod_dem
+```
+			USAGE:
+
+			standard mode (all stats files must belong to the same run and modbam file)
+			filotools mod_dem -m 5mC -m 5hmC -b <path/to/modbam.bam> -o <path/to/store/demultiplexed_output_modbam/> -u <path/to/store/per_read_output/>  *.stats
+
+			auto mode (can be launched on stats files from multiple runs, as far as everything is named according to filotools standard naming layout)
+			filotools mod_dem -m 5mC -m 5hmC -a -o <path/to/store/demultiplexed_output_modbam/> -u <path/to/store/per_read_output/>  *.stats
+			auto mode with config
+			filotools mod_dem -m 5mC -m 5hmC -a -C  *.stats
+
+
+
+			can work with 3 kind of inputs (inferred from input extension)
+		    1) .sam/.bam
+			2) .stats
+			3) else (treated as space/tab separated text file, first column should contain read IDs)
+			
+			generates 2 kind of ouputs (by default )
+			1) demultiplexed modbams                    (default output folder : in_folder/MODBAM)
+			2) demultiplexed per-read-modfication files (default output folder : in_folder/MOD)
+			
+			general flags:
+			--ouputs     | -w : can be modbam or per_read, can be specified multiple times re-entering -w (default: modbam AND per_read)
+			--mods       | -m : modifications to analyze (mod available: C+m/5mc/5mC and C+h/5hmc/5hmC/) (default: C+m)
+			--threshold  | -t : likelihood threshold for mod filtering, meaningful only for per_read output (default: 170)
+			--auto       | -a : automatically detect library name, use only if filenames are in Filo's format and basecall_path is defined in config file. 
+			
+			input paths:
+			--modbam     | -b : path to modbam  
+			
+			output paths:
+			--modbam_out | -o : path to store demultiplexed modbam files
+			--mod_out    | -u : path to store per_read modification files
+			
+			if --auto is set, CONFIG is used only to infer modbam input, basecall_path, fastq_path and merged_fastq_path should be defined in config file
+			if --force_config is set, CONFIG is used for output paths (--modbam_out, --mod_out) (note: if --auto is not set, you still need to provide an input path with --modbam flag)
+```
+
+
 
