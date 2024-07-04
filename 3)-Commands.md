@@ -37,6 +37,8 @@ config file is ignored
 ```
 
 # filotools readl
+
+
 ```
 calculates read counts for each readlength bin (1bp) from aligments (.stat files) or .fastq files
 	   usage: filotools readl [options] <input_file(s)> 
@@ -59,6 +61,28 @@ chr_list
 
 -O: force output folder as readl_path (for bam/stats) and raw_readl_path (for fastq/fastq.gz)
 -I: force input  folder as stats_path (for bam/stats) and fastq_path (for fastq/fastq.gz)
+-C: combination of -O and -I
+```
+
+# filotools motif
+
+
+```
+extracts 5' 4-mer motifs
+	   usage: filotools motif [options] <input_file(s)> 
+	   can also glob, example:
+	   filotool motif *.bam 
+options:
+		-r: [CHAR] specify reference genome 
+		-o: specify output folder [ default = <stats_input_folder>/MOTIF ]
+		-t: [INT] number of threads for multiprocessing (default: 4)
+
+Config file is used by default for:
+
+reference
+
+-O: force output folder as motif_path 
+-I: force input  folder as stats_path 
 -C: combination of -O and -I
 ```
 
