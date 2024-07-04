@@ -51,3 +51,14 @@ guppy_barcoder --device "cuda:0"  -t 20 -i fastq -s demux --barcode_kits  SQK-NB
 where "demux" is the output folder containing demultiplexed files.
 
 You can also use the cpu version of guppy_barcoder, but we suggest the use of a GPU for large amounts of reads.
+
+# Alignment
+
+Once you have obtained demultiplexed .fastq files, align them using use GCF_000001405.39_GRCh38.p13 as reference genome (you can download it here https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.39/ ). We suggest using Minimap for alignment as the pipeline is optimised for it, other aligners might work but it has not been estensively tested with them.
+
+   ``` 
+minimap2 -ax map-ont --MD -L GCF_000001405.39_GRCh38.p13_genomic.mmi demultiplexed_sample.fastq | samtools view -h -q 20 -F 0x4 -F 0x100 -F 0x800 -O BAM -o demultiplexed_sample.bam
+   ``` 
+
+
+
