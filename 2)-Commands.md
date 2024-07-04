@@ -18,3 +18,18 @@ prints filotools available commands
 	ichor		Automatization of ichorCNA pipeline
 	subsetter	Subset bams based on an ordered list of reads
 ```
+
+# filotools stats
+
+creates .stats file from filtered sam/bam files
+	   usage: filotools stats [options] <input_bams> [other options]
+	   can also glob, example:
+	   filotool stats *.bam 
+options:
+           -o: specify output folder [default = input_path/STATS]
+
+
+config file is ignored
+
+-O: force output folder as stats_path from Config file (for bam/stats)
+
